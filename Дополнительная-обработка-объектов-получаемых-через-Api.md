@@ -1,0 +1,5 @@
+### IDecorator
+Интерфейс [IDecorator<>](https://github.com/Stelmashenko-A/Twitty/blob/master/TwitterClient/Decorator/IDecorator.cs#L5-L10) содержит список методов необходимых для добавления новых данных к поступающим объектам. А именно 2 перегрузки метода Decorate для обработки одного объекта или списка объектов.
+
+Класс [Decorator](https://github.com/Stelmashenko-A/Twitty/blob/master/TwitterClient/Decorator/Decorator.cs#L8)
+реализует перегрузку метода [Decorate](https://github.com/Stelmashenko-A/Twitty/blob/master/TwitterClient/Decorator/Decorator.cs#L20-L23) для обработки списка объектов, как многократный  вызов метода Decorate для одного объекта. Также к классу добавляется интерфейс [IAddableAsync<>](https://github.com/Stelmashenko-A/Twitty/blob/master/TwitterClient/IAddableAsync.cs#L5-L8), позволяющий сразу после обработки объекта передавать его на дальнейшую обработку (в данном случае в систему фильтров). Данная операция производится асинхронно для предотвращения отказа системы при долгой обработки одного объекта.
