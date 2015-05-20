@@ -3,3 +3,8 @@
 
 Класс [Decorator](https://github.com/Stelmashenko-A/Twitty/blob/master/TwitterClient/Decorator/Decorator.cs#L8)
 реализует перегрузку метода [Decorate](https://github.com/Stelmashenko-A/Twitty/blob/master/TwitterClient/Decorator/Decorator.cs#L20-L23) для обработки списка объектов, как многократный  вызов метода Decorate для одного объекта. Также к классу добавляется интерфейс [IAddableAsync<>](https://github.com/Stelmashenko-A/Twitty/blob/master/TwitterClient/IAddableAsync.cs#L5-L8), позволяющий сразу после обработки объекта передавать его на дальнейшую обработку (в данном случае в систему фильтров). Данная операция производится асинхронно для предотвращения отказа системы при долгой обработки одного объекта.
+Результатом работы метода Decorate является объект реализующий интерфейс [IDecoratable](https://github.com/Stelmashenko-A/Twitty/blob/master/TwitterClient/Decorator/IDecoratable.cs#L3), наличие данного интерфейса продиктовано невозможностью наследования от классов библиотеки TweetSharp (классы не имеют конструкторов копирования, а инициализация может происходить только из полученного ответа от API).
+
+[DecoratedTwitterStatus](https://github.com/Stelmashenko-A/Twitty/blob/master/TwitterClient/Decorator/DecoratedTwitterStatus.cs#L7) расширяет функционал класса TwitterStatus, добавляя поля содержащие информацию о том, был ли данный твит ретвитнут текущим пользователем, а также идентификационный номер ретвита.
+
+[TwitterStatusDecorator ](https://github.com/Stelmashenko-A/Twitty/blob/master/TwitterClient/Decorator/TwitterStatusDecorator.cs#L6) преобразует объект класса TwitterStatus в DecoratedTwitterStatus, заполняя дополнительные поля. При этом предусматривается анализ ситуации, при которой был осуществлён ретвит ретвита.
